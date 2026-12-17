@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mismatchify</title>
+  <link rel="stylesheet" href="/src/global.css">
+  <script type="module" src="/src/script.js"></script>
+</head>
+
+<body>
+  <header>
+    <a href="/">Mismatchify</a>
+  </header>
+
+  <main id="main-content">
+    <section aria-labelledby="greeting">
+      <h1 id="greeting">Your music profile</h1>
+      <p>Welcome, <strong id="displayName">Spotify user</strong></p>
+    </section>
+
+    <button type="button" data-create-mismatch>Create a mismatch</button>
+
+    <section aria-label="Choose listening period">
+      <label for="timeRange">Show top music from:</label>
+      <select id="timeRange" name="timeRange">
+        <option value="short_term" selected>Last 4 weeks</option>
+        <option value="medium_term">Last 6 months</option>
+        <option value="long_term">Last year</option>
+      </select>
+      <span id="rangeDescription"></span>
+    </section>
+
+    <section aria-labelledby="artistsHeading">
+      <h2 id="artistsHeading">Top artists</h2>
+      <span id="artistCount"></span>
+      <ol id="topArtists"></ol>
+    </section>
+
+    <section aria-labelledby="tracksHeading">
+      <h2 id="tracksHeading">Top tracks</h2>
+      <span id="trackCount"></span>
+      <ol id="topTracks"></ol>
+    </section>
+
+    <section aria-labelledby="mismatchesHeading">
+      <h2 id="mismatchesHeading">Mismatches</h2>
+      <button type="button" data-create-mismatch>Create a mismatch</button>
+      <p id="emptyMismatches">No mismatches yet. Create one to get started.</p>
+      <ul id="mismatchList"></ul>
+
+      <p id="mismatchStatus" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+
+</html>

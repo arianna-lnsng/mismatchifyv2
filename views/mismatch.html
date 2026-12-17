@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11110f">
+    <title>Your Mismatch · Mismatchify</title>
+    <link rel="stylesheet" href="/src/global.css">
+    <script type="module" src="/src/mismatch-page.js"></script>
+</head>
+
+<body>
+    <header>
+        <a href="/">Mismatchify</a>
+        <a href="/dashboard.html">Dashboard</a>
+    </header>
+
+    <main id="main-content">
+        <section id="scoreHero" aria-labelledby="mismatchHeading">
+            <p class="eyebrow">Your music compatibility</p>
+
+            <h1 id="mismatchHeading">
+                <span id="matchValue">--</span><span class="match-percent">%</span>
+                <span class="match-word">match</span>
+            </h1>
+
+            <div id="scoreMeter" aria-hidden="true"><span></span></div>
+
+            <p id="mismatchStatus" role="status" aria-live="polite">
+                Loading your comparison…
+            </p>
+
+            <div class="hero-controls">
+                <label for="timeRange">Compare listening period:</label>
+                <select id="timeRange" name="timeRange">
+                    <option value="short_term" selected>Last 4 weeks</option>
+                    <option value="medium_term">Last 6 months</option>
+                    <option value="long_term">Last year</option>
+                </select>
+            </div>
+
+            <a class="scroll-cue" href="#featuredTrackHeading">
+                Scroll to reveal what you don’t share
+            </a>
+        </section>
+
+        <section aria-labelledby="featuredTrackHeading">
+            <h2 id="featuredTrackHeading">Top song you missed</h2>
+            <p id="featuredTrack">Loading…</p>
+        </section>
+
+        <section id="mismatchColumns" aria-label="Unique songs and artists" hidden>
+            <article id="ownerPanel">
+                <h2 id="ownerName">First listener</h2>
+                <h3>Top genres</h3>
+                <ul id="ownerGenres" class="genre-list"></ul>
+                <h3>Songs</h3>
+                <ul id="ownerTracks"></ul>
+                <h3>Artists</h3>
+                <ul id="ownerArtists"></ul>
+            </article>
+
+            <article id="guestPanel">
+                <h2 id="guestName">Second listener</h2>
+                <h3>Top genres</h3>
+                <ul id="guestGenres" class="genre-list"></ul>
+                <h3>Songs</h3>
+                <ul id="guestTracks"></ul>
+                <h3>Artists</h3>
+                <ul id="guestArtists"></ul>
+            </article>
+        </section>
+
+        <section aria-labelledby="playlistHeading">
+            <h2 id="playlistHeading">Listen to your mismatched tracks</h2>
+            <button id="makePlaylist" type="button" disabled>
+                Loading comparison…
+            </button>
+            <p id="playlistStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <p><a href="/dashboard.html">Back to your dashboard</a></p>
+    </main>
+</body>
+
+</html>

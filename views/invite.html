@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11110f">
+    <title>Invite a friend · Mismatchify</title>
+    <link rel="stylesheet" href="/src/global.css">
+    <script type="module" src="/src/script.js"></script>
+</head>
+
+<body>
+    <header>
+        <a href="/">Mismatchify</a>
+        <a href="/dashboard.html">Back to dashboard</a>
+    </header>
+
+    <main id="main-content">
+        <section aria-labelledby="invite-heading">
+            <h1 id="invite-heading">Send this to your other half.</h1>
+            <p>
+                Share this invite with a friend. When they connect Spotify, you’ll
+                see the songs and artists you don’t have in common.
+            </p>
+
+            <label for="inviteLink">Your invite link</label>
+            <input id="inviteLink" name="inviteLink" type="url" readonly placeholder="Your invite link will appear here"
+                aria-describedby="copyStatus">
+
+            <button id="copyInviteButton" type="button" disabled>
+                Copy invite link
+            </button>
+        </section>
+
+        <section aria-labelledby="waiting-heading">
+            <h2 id="waiting-heading">Waiting for your friend</h2>
+            <p id="inviteStatus" role="status" aria-live="polite">
+                Loading invite…
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>
