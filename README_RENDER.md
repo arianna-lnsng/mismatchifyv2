@@ -10,7 +10,6 @@ This project is configured as one Render Node web service with a Render PostgreS
 4. In the service's **Environment** settings, set:
    - `VITE_SPOTIFY_CLIENT_ID` to your Spotify app's Client ID.
    - `VITE_SPOTIFY_REDIRECT_URI` to the exact callback URL: `https://YOUR-SERVICE.onrender.com/callback`.
-   - `LASTFM_API_KEY` to your Last.fm API key (optional; genre enrichment is skipped without it).
 5. In the Spotify Developer Dashboard, add that same callback URL under your app's **Redirect URIs**. Save the Spotify app settings.
 6. Save the Render environment changes and trigger a deploy so Vite rebuilds the frontend with the correct Spotify values. Open the service URL and try Spotify sign-in.
 
@@ -20,6 +19,10 @@ This project is configured as one Render Node web service with a Render PostgreS
 
 Render's free web service can spin down when idle, so the first request after a quiet period may take a little while. Render's free PostgreSQL database is temporary and expires after 30 days; it is intended for testing and demos. Upgrade or move the database before relying on it for long-term data. Check Render's current free-plan limits before deployment.
 
+## Genre enrichment
+
+When Spotify has no genres for an artist, the server searches MusicBrainz and reads that artist's genres. No MusicBrainz API key or Render environment variable is needed. MusicBrainz allows about one API request per second, so the app queues requests and saves results in PostgreSQL to avoid looking up the same artists repeatedly. Artist-name matching is exact after normalizing accents and punctuation to avoid assigning a different artist's genres. Some artists may not match or may have no MusicBrainz genres.
+
 ## Included changes
 
 - PostgreSQL (`pg`) replaces the original MySQL dependency and SQL syntax.
@@ -27,4 +30,5 @@ Render's free web service can spin down when idle, so the first request after a 
 - Express serves the built Vite site and `/callback` from the same HTTPS origin.
 - Vite builds the home, dashboard, invite, and mismatch pages.
 - `/healthz` gives Render a health-check endpoint.
+- MusicBrainz replaces Last.fm for genre lookups; no Last.fm API key or Pro subscription is needed.
 - `.env` secrets are intentionally excluded from the project package.

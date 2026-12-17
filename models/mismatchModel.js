@@ -1,7 +1,7 @@
 import pool from '../config/database.js'
 import { randomUUID } from 'node:crypto'
 import { compatibilityScore, topGenres, trackKey } from './compatibility.js'
-import { fillMissingGenres } from './lastfm.js'
+import { fillMissingGenres } from './musicbrainz.js'
 
 function parseJson (value) {
   return typeof value === 'string' ? JSON.parse(value) : value
@@ -59,7 +59,7 @@ export async function getMismatch (code, requestedRange = 'short_term') {
   const ownerRange = getUserRange(owner, range)
   const guestRange = guest ? getUserRange(guest, range) : null
 
-  // Spotify often sends artists with no genres, so fill them in from Last.fm.
+  // Spotify often sends artists with no genres, so fill them in from MusicBrainz.
   // Results are saved back to the row, so each artist is only looked up once.
   const ownerChanged = await fillMissingGenres(ownerRange.artists)
   const guestChanged = guestRange
